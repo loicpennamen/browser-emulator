@@ -48,3 +48,8 @@ Tests run in **headed** mode (visible browser). Playwright automatically opens a
 │   └── browser.test.ts    # Main test script
 └── package.json
 ```
+
+## To-do
+
+- Update this ReadMe
+- Enhance and document the utils .bat scripts
