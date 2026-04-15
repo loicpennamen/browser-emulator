@@ -1,6 +1,10 @@
-# Safari (and more) browser-testing
+# Safari (and more) browser testing
 
-Automated browser tests using [Playwright](https://playwright.dev/). The script navigates to a login page, fills in the credentials, and opens the pause inspector for manual exploration.
+This is a boilerplate based on  [Playwright](https://playwright.dev/) and a small solution for developers
+willing to test their web-aplication in a Safari browser instance on Windows.
+
+The script navigates to a login page, fills in the credentials, and submits the form.
+Consider this scenario as a boilerplate to be adapted to your use-case.
 
 ## Prerequisites
 
@@ -26,17 +30,22 @@ USERNAME=your_email
 PASSWORD=your_password
 ```
 
-> The `.env` file should not be committed — add it to `.gitignore`.
+## Running the browser from the command line
 
-## Running tests
+| Command                | Browser                 |
+|------------------------|-------------------------|
+| `npm run test:safari`  | WebKit (Safari)         |
+| `npm run test:chrome`  | Chromium (Untested yet) |
+| `npm run test:firefox` | Firefox (Untested yet)  |
 
-| Command               | Browser             |
-|-----------------------|---------------------|
-| `npm run test:chrome` | Chromium            |
-| `npm run test:firefox`| Firefox             |
-| `npm run test:safari` | WebKit (Safari)     |
+Tests run in **headed** mode (visible browser). Playwright automatically opens a pause panel (`page.pause()`) after login for manual inspection or recording of
+additional actions.
 
-Tests run in **headed** mode (visible browser). Playwright automatically opens a pause panel (`page.pause()`) after login for manual inspection or recording of additional actions.
+## Running the browser from a desktop icon on Windows
+
+- Navigate the files manager to the project root and open the ``./scripts`` folder.
+- Add a shortcut to the file ``SafariTest.bat`` - for instance by pressing alt+dragging it to the desktop for instance
+- Rename and change the shortcut icon to your liking... 🪄
 
 ## Project structure
 
@@ -49,7 +58,3 @@ Tests run in **headed** mode (visible browser). Playwright automatically opens a
 └── package.json
 ```
 
-## To-do
-
-- Update this ReadMe
-- Enhance and document the utils .bat scripts
